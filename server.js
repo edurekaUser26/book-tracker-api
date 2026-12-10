@@ -1,11 +1,14 @@
 require("node:dns").setServers(["8.8.8.8", "1.1.1.1"]);
 const express = require('express');
 const mongoose = require('mongoose');
+const cors = require('cors');
 const booksRouter = require('./routes/books');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Only allow cross-origin requests from the frontend in CLIENT_URL
+app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 
 app.use('/api/books', booksRouter);
